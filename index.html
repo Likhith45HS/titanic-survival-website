@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Titanic survival prediction machine learning project website with dataset summary, EDA, model pipeline, and interactive passenger prediction demo."
+    />
+    <title>Titanic Survival Prediction</title>
+    <link rel="preconnect" href="https://cdn.britannica.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Titanic Survival Prediction home">
+        <span class="brand-mark">TS</span>
+        <span>Titanic ML</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#dataset">Dataset</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#predictor">Predictor</a>
+        <a href="#deploy">Deploy</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <img
+          src="https://cdn.britannica.com/79/4679-050-BC127236/Titanic.jpg"
+          alt="RMS Titanic sailing at sea"
+          class="hero-image"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Machine Learning Classification Project</p>
+          <h1>Titanic Survival Prediction</h1>
+          <p class="hero-copy">
+            A deployable project site based on the referenced notebook: explore passenger
+            attributes, understand the modeling pipeline, and test a lightweight survival
+            probability estimate.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#predictor">Try predictor</a>
+            <a class="button secondary" href="#workflow">View workflow</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Project summary metrics">
+        <div>
+          <strong>418</strong>
+          <span>Passenger records</span>
+        </div>
+        <div>
+          <strong>12</strong>
+          <span>Dataset columns</span>
+        </div>
+        <div>
+          <strong>92.86%</strong>
+          <span>Notebook logistic regression accuracy</span>
+        </div>
+        <div>
+          <strong>0 / 1</strong>
+          <span>Survival target</span>
+        </div>
+      </section>
+
+      <section class="section" id="dataset">
+        <div class="section-heading">
+          <p class="eyebrow">Dataset</p>
+          <h2>Passenger features used for prediction</h2>
+          <p>
+            The notebook uses demographic and travel information for Titanic passengers.
+            The target is <strong>Survived</strong>, where 0 means not survived and 1 means
+            survived.
+          </p>
+        </div>
+
+        <div class="feature-grid" aria-label="Dataset feature list">
+          <article class="feature-card">
+            <span class="icon">1</span>
+            <h3>Pclass</h3>
+            <p>Passenger class: first, second, or third class.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon">S</span>
+            <h3>Sex</h3>
+            <p>Passenger gender, one of the strongest survival signals.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon">A</span>
+            <h3>Age</h3>
+            <p>Passenger age, with missing values handled before modeling.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon">F</span>
+            <h3>Fare</h3>
+            <p>Passenger fare in British pounds.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon">P</span>
+            <h3>SibSp / Parch</h3>
+            <p>Family relationship counts aboard the ship.</p>
+          </article>
+          <article class="feature-card">
+            <span class="icon">E</span>
+            <h3>Embarked</h3>
+            <p>Port of embarkation: Cherbourg, Queenstown, or Southampton.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" id="workflow">
+        <div class="section-heading">
+          <p class="eyebrow">Workflow</p>
+          <h2>Notebook-to-model pipeline</h2>
+          <p>
+            The referenced notebook follows a clean beginner-friendly ML flow:
+            import libraries, read data, explore survival patterns, split data, train
+            the model, and evaluate accuracy.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span>01</span>
+            <div>
+              <h3>Import libraries</h3>
+              <p>NumPy, pandas, seaborn, and scikit-learn classifiers.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span>02</span>
+            <div>
+              <h3>Read dataset</h3>
+              <p>Load Titanic passenger records with survival labels.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span>03</span>
+            <div>
+              <h3>Explore data</h3>
+              <p>Inspect rows, summarize columns, and visualize survival counts.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span>04</span>
+            <div>
+              <h3>Train classifier</h3>
+              <p>Split data and train Logistic Regression with a reported 92.86% accuracy.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section predictor-section" id="predictor">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive Demo</p>
+          <h2>Estimate passenger survival chance</h2>
+          <p>
+            This browser demo mirrors the project idea with a transparent scoring model.
+            It is not a trained scikit-learn model, but it gives visitors an instant,
+            explainable survival estimate from the same kinds of inputs.
+          </p>
+        </div>
+
+        <div class="predictor-layout">
+          <form class="predictor-form" id="predictorForm">
+            <label>
+              Sex
+              <select id="sex">
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+              </select>
+            </label>
+
+            <label>
+              Passenger class
+              <select id="pclass">
+                <option value="1">1st class</option>
+                <option value="2">2nd class</option>
+                <option value="3">3rd class</option>
+              </select>
+            </label>
+
+            <label>
+              Age
+              <input id="age" type="number" min="0" max="90" value="28" />
+            </label>
+
+            <label>
+              Fare
+              <input id="fare" type="number" min="0" max="550" value="32" />
+            </label>
+
+            <label>
+              Family aboard
+              <input id="family" type="number" min="0" max="10" value="1" />
+            </label>
+
+            <label>
+              Embarked
+              <select id="embarked">
+                <option value="C">Cherbourg</option>
+                <option value="Q">Queenstown</option>
+                <option value="S">Southampton</option>
+              </select>
+            </label>
+          </form>
+
+          <aside class="result-panel" aria-live="polite">
+            <p class="eyebrow">Prediction</p>
+            <div class="gauge" aria-label="Survival probability">
+              <svg viewBox="0 0 180 180" role="img" aria-labelledby="gaugeTitle">
+                <title id="gaugeTitle">Survival probability gauge</title>
+                <circle class="gauge-track" cx="90" cy="90" r="72"></circle>
+                <circle class="gauge-fill" id="gaugeFill" cx="90" cy="90" r="72"></circle>
+              </svg>
+              <strong id="scoreText">0%</strong>
+            </div>
+            <h3 id="resultTitle">Calculating...</h3>
+            <p id="resultCopy"></p>
+            <div class="reason-list" id="reasonList"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="band insights" id="insights">
+        <div>
+          <p class="eyebrow">Model Notes</p>
+          <h2>What the notebook demonstrates</h2>
+        </div>
+        <div class="insight-grid">
+          <article>
+            <h3>Classification target</h3>
+            <p>Survival is represented as a binary label, making this a classification task.</p>
+          </article>
+          <article>
+            <h3>Feature preprocessing matters</h3>
+            <p>Text and categorical fields must be converted before most scikit-learn models can train reliably.</p>
+          </article>
+          <article>
+            <h3>Logistic Regression baseline</h3>
+            <p>The notebook reports strong baseline performance with Logistic Regression on its split.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section deploy-section" id="deploy">
+        <div class="section-heading">
+          <p class="eyebrow">Vercel Ready</p>
+          <h2>Deploy from GitHub</h2>
+          <p>
+            This folder is static and includes Vercel configuration. Push it to GitHub,
+            import the repository in Vercel, and deploy with no framework build command required.
+          </p>
+        </div>
+        <div class="deploy-steps">
+          <code>git init</code>
+          <code>git add .</code>
+          <code>git commit -m "Add Titanic ML website"</code>
+          <code>git remote add origin YOUR_GITHUB_REPO_URL</code>
+          <code>git push -u origin main</code>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Titanic Survival Prediction ML Project</p>
+      <a href="#home">Back to top</a>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
